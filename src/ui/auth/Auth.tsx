@@ -9,6 +9,7 @@ import {
 } from "@/lib/embedded-frame";
 import { handOffToApp, pendingAppReturn } from "@/lib/app-return";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { motion } from "motion/react";
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { Separator } from "@/components/separator";
@@ -1407,7 +1408,12 @@ export function Auth({ onLogin }: AuthProps) {
 
         {/* Right panel */}
         <div className="flex flex-1 items-center justify-center p-6 overflow-y-auto relative">
-          <div className="w-full max-w-[390px] flex flex-col gap-6 rounded-2xl border border-border bg-card/80 p-6 shadow-2xl backdrop-blur-xl">
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[420px] flex flex-col gap-6 rounded-3xl border border-white/12 bg-card/75 p-7 shadow-2xl ring-1 ring-white/5 backdrop-blur-2xl"
+          >
             <CompactBrand logo={branding.logo} appName={branding.appName} />
             {/* TOTP view */}
             {view === "second-factor" && (
@@ -1421,7 +1427,7 @@ export function Auth({ onLogin }: AuthProps) {
                   </p>
                 </div>
                 {shownFactors.length > 1 && (
-                  <div className="flex border border-border overflow-hidden">
+                  <div className="flex gap-1 rounded-2xl border border-border bg-muted/30 p-1 overflow-hidden">
                     {shownFactors.map((factor) => {
                       const ui = secondFactorUIs.find(
                         (candidate) => candidate.id === factor.id,
@@ -1546,7 +1552,7 @@ export function Auth({ onLogin }: AuthProps) {
                           className="flex items-center gap-2 flex-1"
                         >
                           <div
-                            className={`size-5 flex items-center justify-center text-[10px] font-bold border transition-colors ${done ? "bg-accent-brand border-accent-brand text-background" : active ? "border-accent-brand text-accent-brand" : "border-border text-muted-foreground"}`}
+                            className={`size-6 rounded-full flex items-center justify-center text-xs font-bold border transition-colors ${done ? "bg-accent-brand border-accent-brand text-background" : active ? "border-accent-brand text-accent-brand" : "border-border text-muted-foreground"}`}
                           >
                             {done ? <CheckCircle2 className="size-3" /> : i + 1}
                           </div>
@@ -1665,12 +1671,12 @@ export function Auth({ onLogin }: AuthProps) {
               view === "register" ||
               view === "external") && (
               <div className="flex flex-col gap-5">
-                <div className="flex border border-border overflow-hidden">
+                <div className="flex gap-1 rounded-2xl border border-border bg-muted/30 p-1 overflow-hidden">
                   {TAB_ITEMS.filter((item) => item.show).map((item) => (
                     <button
                       key={item.id}
                       onClick={() => switchView(item.id)}
-                      className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors ${view === item.id ? "bg-accent-brand text-background" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}
+                      className={`flex-1 rounded-xl py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${view === item.id ? "bg-accent-brand text-background shadow-md" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"}`}
                     >
                       {item.label}
                     </button>
@@ -1896,7 +1902,7 @@ export function Auth({ onLogin }: AuthProps) {
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

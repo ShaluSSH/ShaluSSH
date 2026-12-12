@@ -39,17 +39,17 @@ export const DASHBOARD_CARDS: DashboardCardConfig[] = [
 
 export const ACCENT_PRESET_COLORS = [
   { label: "Sky Cyan", value: "#38bdf8" },
-  { label: "Teal", value: "#2dd4bf" },
-  { label: "Orange", value: "#f59145" },
+  { label: "Electric Indigo", value: "#818cf8" },
+  { label: "Emerald Teal", value: "#2dd4bf" },
+  { label: "Violet", value: "#a855f7" },
   { label: "Blue", value: "#3b82f6" },
-  { label: "Green", value: "#22c55e" },
-  { label: "Purple", value: "#a855f7" },
-  { label: "Pink", value: "#ec4899" },
+  { label: "Emerald", value: "#34d399" },
+  { label: "Rose Pink", value: "#f472b6" },
+  { label: "Orange", value: "#f59145" },
   { label: "Cyan", value: "#06b6d4" },
-  { label: "Red", value: "#ef4444" },
-  { label: "Yellow", value: "#eab308" },
-  { label: "Indigo", value: "#6366f1" },
-  { label: "Rose", value: "#f43f5e" },
+  { label: "Red", value: "#f87171" },
+  { label: "Amber", value: "#fbbf24" },
+  { label: "Crimson", value: "#f43f5e" },
 ];
 
 export function applyAccentColor(colorValue: string) {
@@ -64,13 +64,13 @@ export const FONT_SIZES: { id: FontSizeId; label: string }[] = [
   { id: "xl", label: "XL" },
 ];
 
-/** The root font size of each interface size, relative to Normal. */
+/** The root font size of each interface size, relative to Normal (16px). */
 export const FONT_SIZE_SCALE: Record<FontSizeId, number> = {
-  xs: 12 / 14,
-  sm: 13 / 14,
+  xs: 13 / 16,
+  sm: 14.5 / 16,
   md: 1,
-  lg: 17 / 14,
-  xl: 20 / 14,
+  lg: 18 / 16,
+  xl: 20 / 16,
 };
 
 export function applyFontSize(id: FontSizeId) {

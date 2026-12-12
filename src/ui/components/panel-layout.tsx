@@ -245,7 +245,7 @@ export function PanelShell({
                 orientation="vertical"
                 className="h-4 data-[orientation=vertical]:self-center"
               />
-              <span className="truncate text-[10px] font-semibold uppercase tracking-widest text-muted-foreground peer-has-[>[data-slot=segmented]]/title:flex-1">
+              <span className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground peer-has-[>[data-slot=segmented]]/title:flex-1">
                 {status}
               </span>
             </>

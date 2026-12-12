@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import {
   AlertTriangle,
@@ -187,61 +188,84 @@ export function PluginsStep({
   if (simpleMode) {
     return (
       <div className="flex flex-col gap-5 py-1">
-        <div className="flex items-center gap-3.5">
-          <img
-            src="./icon.svg"
-            alt="ShaluSSH"
-            className="size-12 shrink-0 rounded-2xl shadow-md"
-          />
-          <div className="flex flex-col gap-0.5">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">
+        <div className="flex items-center gap-4">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-sky-400/20 via-indigo-400/15 to-teal-400/20 p-2 shadow-xl ring-1 ring-accent-brand/30">
+            <img
+              src="./icon.svg"
+              alt="ShaluSSH"
+              className="size-10 rounded-xl object-contain"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <h2 className="bg-gradient-to-r from-sky-200 via-white to-indigo-200 bg-clip-text text-xl font-bold tracking-tight text-transparent">
               Welcome to ShaluSSH
             </h2>
-            <p className="text-xs text-muted-foreground">
-              Your sleek dark SSH workspace is ready with terminals, SFTP file transfer, snippets, and encrypted keys.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Your frosted aurora SSH workspace is ready with terminals, SFTP file transfer, snippets, and encrypted keys.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
-            <Terminal className="size-4 text-accent-brand" />
-            <span className="text-xs font-medium text-foreground">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05, duration: 0.3 }}
+            className="flex flex-col gap-2 rounded-2xl border border-sky-400/20 bg-surface/65 p-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/45"
+          >
+            <span className="flex size-8 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-400">
+              <Terminal className="size-4" />
+            </span>
+            <span className="text-sm font-semibold text-foreground">
               SSH &amp; Snippets
             </span>
-            <span className="text-[11px] leading-snug text-muted-foreground">
+            <span className="text-xs leading-relaxed text-muted-foreground">
               Multi-tab terminals, split panes, and reusable commands.
             </span>
-          </div>
-          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
-            <FolderSync className="size-4 text-accent-brand" />
-            <span className="text-xs font-medium text-foreground">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.11, duration: 0.3 }}
+            className="flex flex-col gap-2 rounded-2xl border border-indigo-400/20 bg-surface/65 p-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/45"
+          >
+            <span className="flex size-8 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-400/15 text-indigo-400">
+              <FolderSync className="size-4" />
+            </span>
+            <span className="text-sm font-semibold text-foreground">
               SFTP &amp; Tunnels
             </span>
-            <span className="text-[11px] leading-snug text-muted-foreground">
+            <span className="text-xs leading-relaxed text-muted-foreground">
               Built-in file manager, port forwarding, and host stats.
             </span>
-          </div>
-          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
-            <KeyRound className="size-4 text-accent-brand" />
-            <span className="text-xs font-medium text-foreground">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.17, duration: 0.3 }}
+            className="flex flex-col gap-2 rounded-2xl border border-emerald-400/20 bg-surface/65 p-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45"
+          >
+            <span className="flex size-8 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/15 text-emerald-400">
+              <KeyRound className="size-4" />
+            </span>
+            <span className="text-sm font-semibold text-foreground">
               Local Vault
             </span>
-            <span className="text-[11px] leading-snug text-muted-foreground">
+            <span className="text-xs leading-relaxed text-muted-foreground">
               Encrypted hosts &amp; SSH keys stored safely on your device.
             </span>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-border/80 bg-muted/25 px-3 py-2">
-          <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
-            <Sparkles className="size-3.5 text-accent-brand shrink-0" />
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-border/80 bg-muted/30 px-4 py-2.5">
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Sparkles className="size-4 text-accent-brand shrink-0" />
             {counts.enabled} essential modules selected · telemetry off
           </span>
           <button
             type="button"
             onClick={() => setShowAdvanced(true)}
-            className="text-[11px] font-medium text-accent-brand hover:underline cursor-pointer shrink-0"
+            className="text-xs font-semibold text-accent-brand hover:underline cursor-pointer shrink-0"
           >
             Customize modules
           </button>

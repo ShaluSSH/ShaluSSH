@@ -159,21 +159,21 @@ export function EmptyPanePicker({
         </section>
 
         {newTabOptions.length > 0 && (
-          <section className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <section className="flex flex-col gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("splitScreen.newSession")}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {newTabOptions.map((option) => {
                 const Icon = option.icon;
                 return (
                   <button
                     key={option.type}
                     type="button"
-                    className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 text-xs hover:border-accent-brand/40 hover:bg-accent-brand/10 hover:text-accent-brand"
+                    className="flex items-center gap-2 rounded-xl border border-border bg-surface/65 px-3 py-2 text-sm backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-brand/45 hover:bg-accent-brand/12 hover:text-accent-brand cursor-pointer"
                     onClick={() => onOpenType(option.type)}
                   >
-                    {Icon && <Icon className="size-3.5" />}
+                    {Icon && <Icon className="size-4" />}
                     {option.label}
                   </button>
                 );
@@ -182,26 +182,26 @@ export function EmptyPanePicker({
           </section>
         )}
 
-        <section className="flex flex-col gap-1.5">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <section className="flex flex-col gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t("splitScreen.hosts")}
           </span>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("splitScreen.searchHosts")}
               aria-label={t("splitScreen.searchHosts")}
-              className="h-8 rounded-lg pl-7 text-xs"
+              className="h-9 rounded-xl pl-8 text-sm"
             />
           </div>
           {shownHosts.length === 0 ? (
-            <span className="text-xs text-muted-foreground/70">
+            <span className="text-sm text-muted-foreground/70">
               {t("splitScreen.noHosts")}
             </span>
           ) : (
-            <div className="flex flex-col border border-border">
+            <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card/65 p-1.5 backdrop-blur-md">
               {shownHosts.map((host) => {
                 const actions = hostActionsFor(allActions, host);
                 const connect = actions
@@ -212,12 +212,12 @@ export function EmptyPanePicker({
                 return (
                   <div
                     key={host.id}
-                    className="flex items-center gap-2 border-b border-border px-2.5 py-1 last:border-b-0"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2 transition-colors hover:bg-muted/45"
                   >
                     <button
                       type="button"
                       disabled={!primary}
-                      className="flex min-w-0 flex-1 flex-col items-start text-left text-xs enabled:hover:text-accent-brand disabled:opacity-60"
+                      className="flex min-w-0 flex-1 flex-col items-start text-left text-sm enabled:hover:text-accent-brand disabled:opacity-60 cursor-pointer"
                       onClick={() =>
                         primary && onPickHost(host, { action: primary })
                       }
@@ -225,7 +225,7 @@ export function EmptyPanePicker({
                       <span className="w-full truncate font-medium">
                         {host.name}
                       </span>
-                      <span className="w-full truncate text-[10px] text-muted-foreground">
+                      <span className="w-full truncate text-xs text-muted-foreground">
                         {host.username ? `${host.username}@` : ""}
                         {host.ip}
                       </span>

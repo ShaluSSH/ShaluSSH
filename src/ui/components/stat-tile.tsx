@@ -42,8 +42,8 @@ export function StatTile({
   className?: string;
 }) {
   const body = (
-    <div className="flex flex-col gap-1.5 px-3 py-2.5">
-      <div className="flex items-baseline gap-1">
+    <div className="flex flex-col gap-2 px-4 py-3">
+      <div className="flex items-baseline gap-1.5">
         <span
           className={cn(
             "truncate text-2xl font-bold tabular-nums leading-none",
@@ -56,7 +56,7 @@ export function StatTile({
       </div>
       {percent !== undefined && <Meter percent={percent} />}
       {hint && (
-        <span className="truncate text-[11px] text-muted-foreground">
+        <span className="truncate text-xs text-muted-foreground">
           {hint}
         </span>
       )}
@@ -75,7 +75,7 @@ export function StatTile({
         <button
           type="button"
           onClick={onClick}
-          className="text-left transition-colors hover:bg-muted/40"
+          className="rounded-xl text-left transition-colors duration-150 hover:bg-accent-brand/8 cursor-pointer"
         >
           {body}
         </button>

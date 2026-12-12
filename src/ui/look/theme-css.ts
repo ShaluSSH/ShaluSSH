@@ -51,14 +51,26 @@ export function applyThemeCss(
     return;
   }
   const cached = readCache();
+  // Core owns built-in light/dark tokens so plugin packs cannot revert them to monochrome gray.
+  const isBuiltinBase = id === "dark" || id === "light";
+  const isCachedBuiltinBase =
+    !!cached && (cached.id === "dark" || cached.id === "light");
   let href: string | null = null;
-  if (theme?.cssHref) {
+  if (theme?.cssHref && !isBuiltinBase) {
     href = theme.cssHref;
     writeCache({ id, href });
-  } else if (cached?.id === id && !arePluginThemesKnown()) {
+  } else if (
+    cached?.id === id &&
+    !isBuiltinBase &&
+    !isCachedBuiltinBase &&
+    !arePluginThemesKnown()
+  ) {
     // Its plugin has not said yet whether it still provides this theme.
     href = cached.href;
-  } else if (cached && arePluginThemesKnown()) {
+  } else if (
+    cached &&
+    (arePluginThemesKnown() || isBuiltinBase || isCachedBuiltinBase)
+  ) {
     writeCache(null);
   }
 

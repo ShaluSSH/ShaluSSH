@@ -722,7 +722,7 @@ function Tile({
   }, [id, fixed, scale, seamless, onHeight]);
 
   const button =
-    "flex size-6 items-center justify-center border border-border bg-card text-muted-foreground hover:text-foreground";
+    "flex size-6 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:text-foreground";
 
   return (
     <div

@@ -4,7 +4,7 @@
   "workspaces": [
     "packages/*"
   ],
-  "version": "26.2.0",
+  "version": "26.16.0",
   "description": "Modern dark desktop SSH terminal and server management.",
   "author": "Mango",
   "main": "electron/main.cjs",

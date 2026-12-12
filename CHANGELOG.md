@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.16.0
+
+### Changed
+
+- Overhauled the dark theme into a vibrant multi-accent Aurora Obsidian Glass palette (replacing monochrome `classic-themes` overrides) with floating dashboard cards and rounded plugin controls
+- Increased interface font scale (`16px` Normal baseline) and micro-label legibility across dialogs, cards, tabs, and sidebars
+- Redesigned TitleBar logo capsule placement, Login showcase panel with custom aurora backdrop artwork (`aurora-backdrop.jpg`), About dialog, and Onboarding stage with smooth `motion` animations
+
 ## 26.2.0
 
 ### Changed

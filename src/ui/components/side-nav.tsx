@@ -93,10 +93,10 @@ export function SideNavItem({
   return (
     <div
       className={cn(
-        "group flex items-center",
+        "group flex items-center rounded-xl transition-all duration-200",
         active
-          ? "bg-muted font-medium text-foreground"
-          : "text-muted-foreground hover:bg-muted/60",
+          ? "bg-accent-brand/15 font-semibold text-foreground ring-1 ring-accent-brand/35 shadow-xs"
+          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
       )}
     >
       <button

@@ -104,14 +104,14 @@ export function CreditsLine({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground",
+        "flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground",
         className,
       )}
       data-creator="aka Rudraksh"
     >
       <span>Made with</span>
       <Heart
-        className="size-3 fill-accent-brand text-accent-brand shrink-0"
+        className="size-3.5 fill-accent-brand text-accent-brand shrink-0"
         aria-label="Love"
       />
       <span>by</span>
@@ -125,10 +125,10 @@ export function CreditsLine({ className }: { className?: string }) {
         <span>Mango</span>
         <span
           className={cn(
-            "inline-block overflow-hidden whitespace-nowrap text-[10px] font-normal text-accent-brand/90 transition-all duration-200",
+            "inline-block overflow-hidden whitespace-nowrap text-xs font-normal text-accent-brand/90 transition-all duration-200",
             revealed
-              ? "max-w-[100px] opacity-100"
-              : "max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-focus-visible:max-w-[100px] group-focus-visible:opacity-100",
+              ? "max-w-[120px] opacity-100"
+              : "max-w-0 opacity-0 group-hover:max-w-[120px] group-hover:opacity-100 group-focus-visible:max-w-[120px] group-focus-visible:opacity-100",
           )}
         >
           aka Rudraksh
@@ -164,22 +164,22 @@ export function ShaluSocialLinks({
             rel="noopener noreferrer"
             title={`${item.label} — ${item.handle}`}
             className={cn(
-              "group flex items-center gap-2 rounded-xl border border-border bg-background/50 backdrop-blur-md transition-all duration-150 hover:border-accent-brand/60 hover:bg-accent-brand/12 hover:text-foreground",
+              "group flex items-center gap-2.5 rounded-xl border border-border bg-background/55 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-brand/60 hover:bg-accent-brand/12 hover:text-foreground",
               compact
-                ? "rounded-lg px-2.5 py-1 text-[11px] text-muted-foreground"
-                : "justify-between px-3 py-2 text-xs text-foreground",
+                ? "rounded-xl px-3 py-1.5 text-xs text-muted-foreground"
+                : "justify-between px-3.5 py-2.5 text-sm text-foreground",
             )}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <Icon className="size-3.5 shrink-0 text-accent-brand" />
+              <Icon className="size-4 shrink-0 text-accent-brand" />
               <span className="truncate font-medium">{item.label}</span>
             </span>
             {!compact && (
-              <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+              <span className="flex items-center gap-1 text-xs text-muted-foreground">
                 <span className="hidden sm:inline truncate max-w-[110px]">
                   {item.handle}
                 </span>
-                <ExternalLink className="size-3 shrink-0 opacity-60 group-hover:opacity-100" />
+                <ExternalLink className="size-3.5 shrink-0 opacity-60 group-hover:opacity-100" />
               </span>
             )}
           </a>
@@ -198,40 +198,51 @@ export function AboutShaluDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl border border-border bg-card/85 p-6 backdrop-blur-xl">
-        <DialogHeader>
-          <div className="flex items-center gap-3.5">
-            <img
-              src="./icon.svg"
-              alt="ShaluSSH Logo"
-              className="size-12 shrink-0 rounded-2xl shadow-md"
-            />
-            <div className="flex flex-col gap-0.5">
+      <DialogContent className="sm:max-w-md overflow-hidden rounded-3xl border border-white/12 bg-card/85 p-6 backdrop-blur-2xl">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden rounded-t-3xl">
+          <img
+            src="./aurora-backdrop.jpg"
+            alt=""
+            aria-hidden="true"
+            className="size-full object-cover opacity-35 mix-blend-screen"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-popover/95" />
+        </div>
+        <DialogHeader className="relative">
+          <div className="flex items-center gap-4">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/8 p-1.5 shadow-xl ring-1 ring-accent-brand/30">
+              <img
+                src="./icon.svg"
+                alt="ShaluSSH Logo"
+                className="size-11 rounded-xl object-contain"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <DialogTitle className="text-base font-bold tracking-wide">
+                <DialogTitle className="bg-gradient-to-r from-sky-300 via-cyan-100 to-indigo-300 bg-clip-text text-lg font-bold tracking-tight text-transparent">
                   ShaluSSH
                 </DialogTitle>
-                <span className="rounded-full border border-accent-brand/40 bg-accent-brand/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-brand">
+                <span className="rounded-full border border-accent-brand/40 bg-accent-brand/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-brand">
                   v{APP_VERSION}
                 </span>
               </div>
-              <DialogDescription className="text-xs text-muted-foreground">
-                Modern dark desktop SSH terminal &amp; server workspace
+              <DialogDescription className="text-sm text-muted-foreground">
+                Modern aurora dark-glass SSH terminal &amp; server workspace
               </DialogDescription>
             </div>
           </div>
         </DialogHeader>
 
-        <div className="flex flex-col gap-3 pt-1">
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+        <div className="relative flex flex-col gap-3.5 pt-1">
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Connect
             </span>
             <ShaluSocialLinks />
           </div>
 
-          <div className="border-t border-border pt-3 flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+          <div className="border-t border-border pt-3.5 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Credits
             </span>
             <CreditsLine />

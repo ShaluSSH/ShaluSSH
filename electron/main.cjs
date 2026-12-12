@@ -1553,8 +1553,8 @@ function createWindow() {
       ? { trafficLightPosition: { x: 14, y: 16 } }
       : {
           titleBarOverlay: {
-            color: "#0d121d",
-            symbolColor: "#e6edf7",
+            color: "#0b1121",
+            symbolColor: "#eaf1fc",
             height: TITLE_BAR_HEIGHT,
           },
         }),
@@ -2219,7 +2219,7 @@ function createMenu() {
     app.setAboutPanelOptions({
       applicationName: "ShaluSSH",
       applicationVersion: app.getVersion(),
-      version: "26.2.0",
+      version: "26.16.0",
       copyright: "Made with Love by Mango",
       credits: "Made with Love by Mango (aka Rudraksh)",
       website: "https://m4ngo.in",

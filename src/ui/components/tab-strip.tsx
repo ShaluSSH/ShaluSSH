@@ -76,9 +76,9 @@ export function TabStrip({
         data-slot="tab-strip-tab"
         data-state={active ? "active" : "inactive"}
         onClick={() => onTabChange(tab.id)}
-        className={`flex items-center gap-1.5 px-3 ${
-          variant === "secondary" ? "py-1.5 text-[11px]" : "py-2 text-xs"
-        } font-medium whitespace-nowrap border-b-2 transition-colors shrink-0 ${
+        className={`flex items-center gap-1.5 px-3.5 ${
+          variant === "secondary" ? "py-2 text-xs" : "py-2.5 text-sm"
+        } font-medium whitespace-nowrap border-b-2 transition-all duration-150 shrink-0 cursor-pointer ${
           active
             ? "border-accent-brand text-accent-brand"
             : "border-transparent text-muted-foreground hover:text-foreground"

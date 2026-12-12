@@ -60,4 +60,20 @@ describe("applyThemeCss", () => {
     expect(link()).toBeNull();
     expect(localStorage.getItem("termix-theme-css")).toBeNull();
   });
+
+  it("ignores external dark/light overrides so core aurora theme stays active", () => {
+    setPluginThemes([
+      {
+        id: "dark",
+        label: "Dark",
+        mode: "dark",
+        swatch,
+        pluginId: "theme-pack",
+        cssHref: "/plugin-assets/theme-pack/themes/dark.css?v=1",
+      },
+    ]);
+    applyThemeCss("dark", getTheme("dark"));
+    expect(link()).toBeNull();
+    expect(localStorage.getItem("termix-theme-css")).toBeNull();
+  });
 });

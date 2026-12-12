@@ -33,6 +33,7 @@ type Platform = "darwin" | "win32" | "linux" | "other";
  * and keeps the window controls the system draws on top of it.
  */
 export function TitleBar() {
+  const { appName, logo } = useBranding();
   const [platform, setPlatform] = useState<Platform | null>(null);
   const [visible, setVisible] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -90,7 +91,7 @@ export function TitleBar() {
   return (
     <>
       <div
-        className="termix-titlebar fixed inset-x-0 top-0 z-[70] flex items-center bg-sidebar/85 backdrop-blur-xl border-b border-border px-2.5"
+        className="termix-titlebar fixed inset-x-0 top-0 z-[70] flex items-center bg-sidebar/85 backdrop-blur-xl border-b border-border/80 px-3"
         style={{ height: TITLE_BAR_HEIGHT }}
       >
         {isMac && (
@@ -101,21 +102,30 @@ export function TitleBar() {
           />
         )}
 
-        <button
-          type="button"
-          onClick={() => setAboutOpen(true)}
-          title={`About ShaluSSH v${APP_VERSION}`}
-          aria-label={`About ShaluSSH v${APP_VERSION}`}
-          className="relative z-10 flex items-center gap-1.5 rounded-full border border-border bg-background/50 px-2.5 py-0.5 text-[11px] text-muted-foreground backdrop-blur-md transition-all duration-150 hover:border-accent-brand/60 hover:bg-accent-brand/10 hover:text-foreground cursor-pointer"
-        >
-          <img src="./icon.svg" alt="" className="size-3.5 shrink-0 rounded-sm" />
-          <span className="font-mono text-[10px] font-medium text-accent-brand">
-            v{APP_VERSION}
-          </span>
-          <Info className="size-3 opacity-70" />
-        </button>
-
-        <TitleLabel />
+        <div className="relative z-10 flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setAboutOpen(true)}
+            title={`About ${appName} v${APP_VERSION}`}
+            aria-label={`About ${appName} v${APP_VERSION}`}
+            className="group flex items-center gap-2 rounded-full border border-border/80 bg-background/55 py-1 pl-1.5 pr-3 backdrop-blur-md transition-all duration-200 hover:border-accent-brand/55 hover:bg-accent-brand/12 hover:shadow-sm active:scale-[0.98] cursor-pointer"
+          >
+            <span className="flex size-6 items-center justify-center rounded-full bg-gradient-to-br from-sky-400/20 via-indigo-400/15 to-teal-400/20 ring-1 ring-white/15">
+              <img
+                src={logo || "./icon.svg"}
+                alt=""
+                className="size-4.5 shrink-0 rounded-full object-contain"
+              />
+            </span>
+            <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-indigo-300 bg-clip-text text-sm font-bold tracking-tight text-transparent">
+              {appName}
+            </span>
+            <span className="rounded-full bg-accent-brand/15 px-2 py-0.5 font-mono text-xs font-semibold text-accent-brand">
+              v{APP_VERSION}
+            </span>
+            <Info className="size-3.5 text-muted-foreground transition-colors group-hover:text-accent-brand" />
+          </button>
+        </div>
 
         <div className="flex-1" />
 
@@ -129,18 +139,6 @@ export function TitleBar() {
       </div>
       <AboutShaluDialog open={aboutOpen} onOpenChange={setAboutOpen} />
     </>
-  );
-}
-
-/** The name of the app, centered like the native bars do. */
-function TitleLabel() {
-  const { appName } = useBranding();
-  return (
-    <div className="pointer-events-none absolute inset-x-0 flex items-center justify-center">
-      <span className="truncate px-3 text-sm font-medium text-muted-foreground">
-        {appName}
-      </span>
-    </div>
   );
 }
 

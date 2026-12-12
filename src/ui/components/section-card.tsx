@@ -28,21 +28,21 @@ export function SectionCard({
       data-tile-card=""
       data-setting-row={rowId}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card/65 backdrop-blur-md",
-        !tiled && "border border-border",
+        "flex flex-col overflow-hidden rounded-2xl bg-card/65 backdrop-blur-xl transition-all duration-200",
+        !tiled && "border border-border hover:border-accent-brand/30 shadow-sm",
         className,
       )}
     >
-      <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-1.5">
-        <span className="flex text-muted-foreground [&_svg]:size-3">
+      <div className="flex shrink-0 items-center gap-2 border-b border-border/80 px-4 py-2.5">
+        <span className="flex text-accent-brand/85 [&_svg]:size-3.5">
           {icon}
         </span>
-        <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground flex-1">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex-1">
           {title}
         </span>
         {action && <div className="ml-auto">{action}</div>}
       </div>
-      <div className="px-3 py-1">{children}</div>
+      <div className="px-4 py-1.5">{children}</div>
     </div>
   );
 }

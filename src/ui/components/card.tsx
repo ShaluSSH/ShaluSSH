@@ -16,8 +16,8 @@ function Card({
       data-tile-card=""
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card/80 backdrop-blur-md py-4 text-xs/relaxed text-card-foreground shadow-sm transition-colors has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-2 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
-        !tiled && "border border-border",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-card/80 backdrop-blur-xl py-4 text-sm/relaxed text-card-foreground shadow-md transition-all duration-200 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-2 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        !tiled && "border border-border hover:border-accent-brand/35",
         className,
       )}
       {...props}

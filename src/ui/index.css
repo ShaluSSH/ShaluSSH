@@ -50,11 +50,13 @@
 
 :root {
   --accent-brand: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-tertiary: #2dd4bf;
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --motion-duration-micro: 130ms;
-  --motion-duration-panel: 240ms;
-  --motion-duration-context: 360ms;
-  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-duration-micro: 160ms;
+  --motion-duration-panel: 280ms;
+  --motion-duration-context: 420ms;
+  --motion-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --background: oklch(1 0 0);
   --foreground: oklch(0.1802 0.0043 128.73);
@@ -74,12 +76,12 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
+  --chart-1: #38bdf8;
+  --chart-2: #34d399;
+  --chart-3: #818cf8;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --radius: 0.85rem;
   --surface: oklch(0.97 0 0);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.1802 0.0043 128.73);
@@ -100,41 +102,41 @@
 }
 
 .dark {
-  --background: #0b0f17;
-  --foreground: #e6edf7;
-  --card: rgba(20, 27, 42, 0.72);
-  --card-foreground: #e6edf7;
-  --popover: rgba(18, 25, 40, 0.88);
-  --popover-foreground: #e6edf7;
-  --primary: #e6edf7;
-  --primary-foreground: #0b0f17;
-  --secondary: rgba(31, 41, 61, 0.72);
-  --secondary-foreground: #e6edf7;
-  --surface: rgba(17, 23, 36, 0.74);
-  --surface-dim: rgba(13, 18, 29, 0.84);
-  --muted: rgba(30, 40, 60, 0.58);
-  --muted-foreground: #8ea0ba;
-  --accent: rgba(56, 189, 248, 0.12);
-  --accent-foreground: #f1f5f9;
-  --destructive: #f87171;
-  --border: rgba(148, 163, 184, 0.14);
-  --input: rgba(148, 163, 184, 0.16);
+  --background: #070b15;
+  --foreground: #eaf1fc;
+  --card: rgba(17, 25, 45, 0.72);
+  --card-foreground: #eaf1fc;
+  --popover: rgba(14, 21, 40, 0.92);
+  --popover-foreground: #eaf1fc;
+  --primary: #e0f2fe;
+  --primary-foreground: #070b15;
+  --secondary: rgba(34, 47, 78, 0.68);
+  --secondary-foreground: #eaf1fc;
+  --surface: rgba(14, 21, 39, 0.74);
+  --surface-dim: rgba(10, 16, 30, 0.86);
+  --muted: rgba(32, 45, 74, 0.56);
+  --muted-foreground: #9db0ce;
+  --accent: rgba(56, 189, 248, 0.15);
+  --accent-foreground: #f8fafc;
+  --destructive: #fb7185;
+  --border: rgba(130, 170, 255, 0.17);
+  --input: rgba(130, 170, 255, 0.22);
   --ring: #38bdf8;
   --chart-1: #38bdf8;
-  --chart-2: #2dd4bf;
+  --chart-2: #34d399;
   --chart-3: #818cf8;
   --chart-4: #fbbf24;
   --chart-5: #f472b6;
-  --sidebar: rgba(13, 18, 29, 0.82);
-  --sidebar-foreground: #e6edf7;
+  --sidebar: rgba(11, 17, 33, 0.82);
+  --sidebar-foreground: #eaf1fc;
   --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #09101d;
-  --sidebar-accent: rgba(56, 189, 248, 0.12);
+  --sidebar-primary-foreground: #070b15;
+  --sidebar-accent: rgba(56, 189, 248, 0.16);
   --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: rgba(148, 163, 184, 0.12);
+  --sidebar-border: rgba(130, 170, 255, 0.16);
   --sidebar-ring: #38bdf8;
   --warning: #fbbf24;
-  --terminal-bg: #090d14;
+  --terminal-bg: #080c17;
 }
 
 @layer base {
@@ -170,13 +172,30 @@
   }
   body {
     @apply bg-background text-foreground font-mono antialiased;
+    position: relative;
   }
   .dark body {
     background-image:
-      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 88% 100%, rgba(45, 212, 191, 0.06), transparent 60%);
+      radial-gradient(ellipse 68% 52% at 14% 4%, rgba(56, 189, 248, 0.15), transparent 62%),
+      radial-gradient(ellipse 58% 48% at 88% 12%, rgba(129, 140, 248, 0.13), transparent 60%),
+      radial-gradient(ellipse 65% 50% at 74% 96%, rgba(45, 212, 191, 0.10), transparent 62%);
+    background-size: 130% 130%;
+    animation: aurora-bg-drift 22s ease-in-out infinite alternate;
+  }
+  .dark body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/aurora-backdrop.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.16;
+    filter: saturate(125%) contrast(105%);
   }
   html {
+    font-size: 16px;
     @apply font-mono;
   }
 
@@ -187,11 +206,13 @@
   .dark [data-slot="dialog-content"],
   .dark [data-slot="alert-dialog-content"],
   .dark [data-slot="select-content"],
+  .dark [data-slot="dropdown-menu-content"],
+  .dark .tg-card,
   .dark .bg-card,
   .dark .bg-popover,
   .dark .bg-sidebar {
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
   }
 
   /* Soften legacy sharp corners inside controls/cards without touching full-bleed layout wrappers. */
@@ -361,16 +382,16 @@
 
 /* Font size scale applied to html element */
 html.fs-xs {
-  font-size: 12px;
-}
-html.fs-sm {
   font-size: 13px;
 }
+html.fs-sm {
+  font-size: 14.5px;
+}
 html.fs-md {
-  font-size: 14px;
+  font-size: 16px;
 }
 html.fs-lg {
-  font-size: 17px;
+  font-size: 18px;
 }
 html.fs-xl {
   font-size: 20px;
@@ -740,5 +761,113 @@ body.termix-frames-inert iframe[data-plugin-frame] {
   .bg-sidebar,
   html[data-frame-on="sidebar"] {
     --field: var(--background);
+  }
+}
+
+@keyframes aurora-bg-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 60% 40%;
+  }
+  100% {
+    background-position: 100% 80%;
+  }
+}
+
+/* Override harsh boxy corners and tiny sizes shipped by bundled plugins (@layer utilities beats @layer termix-plugin-utilities). */
+@layer utilities {
+  .rounded-none:not(.tg-grid):not([data-tg-line]):not([data-no-radius]) {
+    border-radius: var(--radius-lg);
+  }
+
+  [data-rail-item] {
+    border-radius: 0.65rem;
+    transition:
+      transform 180ms var(--motion-ease-enter),
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  [data-rail-item]:hover {
+    transform: translateX(1px);
+  }
+
+  [data-rail-item][aria-current="page"] {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--accent-brand) 22%, transparent),
+      color-mix(in oklab, var(--accent-secondary) 14%, transparent)
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--accent-brand) 38%, transparent),
+      0 6px 16px -6px color-mix(in oklab, var(--accent-brand) 35%, transparent);
+  }
+
+  /* Float Dashboard TileGrid widgets as smooth frosted glass cards instead of a flat wireframe grid. */
+  .tg-grid > [data-tg-line] {
+    opacity: 0;
+  }
+
+  .tg-tile {
+    padding: 0.45rem;
+  }
+
+  .dark .tg-card {
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow:
+      0 14px 36px -14px rgba(2, 6, 23, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    transition:
+      transform 220ms var(--motion-ease-enter),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .dark .tg-card:hover {
+    border-color: color-mix(in oklab, var(--accent-brand) 42%, transparent);
+    box-shadow:
+      0 18px 42px -14px rgba(2, 6, 23, 0.7),
+      0 0 0 1px color-mix(in oklab, var(--accent-brand) 14%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .dark [data-tile-card] {
+    border-radius: var(--radius-xl);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+      transform 200ms var(--motion-ease-enter),
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  [data-slot="button"] {
+    transition:
+      transform 160ms var(--motion-ease-enter),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      color 180ms ease;
+  }
+
+  [data-slot="button"]:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+
+  /* Keep micro-labels across plugins legible on high-DPI screens. */
+  .text-\[9px\] {
+    font-size: 0.6875rem;
+  }
+  .text-\[10px\] {
+    font-size: 0.72rem;
+  }
+  .text-\[11px\] {
+    font-size: 0.76rem;
   }
 }

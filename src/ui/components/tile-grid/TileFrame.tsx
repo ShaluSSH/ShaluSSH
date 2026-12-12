@@ -33,9 +33,9 @@ export function TileFrame({
       )}
     >
       {!bare && (title || icon || actions) && (
-        <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-1.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-border/80 px-3.5 py-2">
           {icon && (
-            <span className="flex shrink-0 text-muted-foreground [&_svg]:size-3">
+            <span className="flex shrink-0 text-accent-brand/85 [&_svg]:size-3.5">
               {icon}
             </span>
           )}
@@ -43,12 +43,12 @@ export function TileFrame({
             <button
               type="button"
               onClick={onTitleClick}
-              className="min-w-0 truncate text-left text-[10px] font-semibold uppercase tracking-widest text-muted-foreground hover:text-foreground"
+              className="min-w-0 truncate text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
             >
               {title}
             </button>
           ) : (
-            <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <span className="min-w-0 truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {title}
             </span>
           )}

@@ -27,7 +27,7 @@ export function TileWall({
   return (
     <SeamlessTileContext.Provider value={true}>
       {/* The grid sits a pixel wider so the right edge line is cut off. */}
-      <BottomEdge className={className}>
+      <BottomEdge className={cn("rounded-2xl", className)}>
         <div
           className={cn("-mr-px grid", gridClassName)}
           style={
@@ -37,7 +37,7 @@ export function TileWall({
           {tiles.map((tile, index) => (
             <div
               key={keyOf(tile, index)}
-              className="flex min-w-0 flex-col border-b border-r border-border *:flex-1"
+              className="flex min-w-0 flex-col border-b border-r border-border/80 bg-card/55 transition-colors duration-150 hover:bg-card/85 *:flex-1"
             >
               {tile}
             </div>

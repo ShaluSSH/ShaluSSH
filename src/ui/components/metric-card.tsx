@@ -37,28 +37,28 @@ export function MetricCard({
     <div
       data-tile-card=""
       className={cn(
-        "flex min-h-0 flex-col overflow-hidden",
-        !tiled && "border border-border",
+        "flex min-h-0 flex-col overflow-hidden transition-all duration-200",
+        !tiled && "rounded-2xl border border-border bg-card/75 backdrop-blur-xl shadow-md hover:border-accent-brand/35",
       )}
     >
       <div
         className={cn(
-          "flex shrink-0 items-center gap-2 border-b border-border",
-          tiled ? "px-3 py-1.5" : "px-4 py-2.5",
+          "flex shrink-0 items-center gap-2 border-b border-border/80",
+          tiled ? "px-3.5 py-2" : "px-4 py-3",
         )}
       >
         <span
           className={cn(
-            "text-muted-foreground",
-            tiled && "flex [&_svg]:size-3",
+            "text-accent-brand/85",
+            tiled && "flex [&_svg]:size-3.5",
           )}
         >
           {icon}
         </span>
         <span
           className={cn(
-            "flex-1 truncate font-semibold uppercase tracking-widest text-muted-foreground",
-            tiled ? "text-[10px]" : "text-xs",
+            "flex-1 truncate font-semibold uppercase tracking-wider text-muted-foreground",
+            tiled ? "text-xs" : "text-xs",
           )}
         >
           {title}

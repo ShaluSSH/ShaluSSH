@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, Loader2, LogOut } from "lucide-react";
 import { Button } from "@/components/button";
@@ -246,15 +247,26 @@ export function OnboardingStage({
         aria-modal="true"
         aria-label={t("onboarding.stageLabel")}
       >
-        <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-4 px-4 py-8 sm:py-14">
+        <img
+          src="./aurora-backdrop.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 size-full object-cover opacity-20 mix-blend-screen"
+        />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto flex min-h-full w-full max-w-2xl flex-col gap-5 px-4 py-8 sm:py-14"
+        >
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-widest text-accent-brand">
                 {mode === "partial"
                   ? t("onboarding.partialHeading")
                   : t("onboarding.setupHeading")}
               </span>
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {t("onboarding.stepCounter", {
                   current: index + 1,
                   total: flow.length,
@@ -265,10 +277,10 @@ export function OnboardingStage({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 text-[11px] text-muted-foreground"
+                className="h-8 rounded-xl text-xs text-muted-foreground"
                 onClick={onLogout}
               >
-                <LogOut size={12} />
+                <LogOut size={13} />
                 {t("onboarding.signOut")}
               </Button>
             )}
@@ -278,8 +290,10 @@ export function OnboardingStage({
             {flow.map((s, i) => (
               <div
                 key={s.id}
-                className={`h-1 flex-1 rounded-full transition-colors ${
-                  i <= index ? "bg-accent-brand" : "bg-muted-foreground/20"
+                className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                  i <= index
+                    ? "bg-gradient-to-r from-sky-400 to-indigo-400 shadow-xs"
+                    : "bg-muted-foreground/20"
                 }`}
               />
             ))}
@@ -288,19 +302,25 @@ export function OnboardingStage({
           <SurfaceScope
             kind="tab"
             onEditingChange={(editing) => setViewOpen(!!editing)}
-            className={`relative flex flex-col rounded-2xl border border-border bg-card/80 shadow-2xl backdrop-blur-xl ${
+            className={`relative flex flex-col rounded-3xl border border-white/12 bg-card/75 shadow-2xl ring-1 ring-white/5 backdrop-blur-2xl ${
               viewOpen ? "min-h-[70vh]" : ""
             }`}
           >
-            <div className="flex items-center gap-2 border-b border-border px-5 py-3">
-              {Icon && <Icon size={14} className="text-accent-brand" />}
-              <span className="flex-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <div className="flex items-center gap-2.5 border-b border-border/80 px-6 py-3.5">
+              {Icon && <Icon size={16} className="text-accent-brand" />}
+              <span className="flex-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 {t(step.titleKey)}
               </span>
             </div>
-            <div className="flex flex-col gap-3 px-4 py-5 md:px-6">
+            <motion.div
+              key={step.id}
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col gap-3.5 px-5 py-6 md:px-7"
+            >
               {step.descriptionKey && (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t(step.descriptionKey)}
                 </p>
               )}
@@ -313,7 +333,7 @@ export function OnboardingStage({
                 setCanContinue={setCanContinue}
                 setBeforeNext={setBeforeNext}
               />
-            </div>
+            </motion.div>
           </SurfaceScope>
 
           <div className="flex items-center justify-between gap-3">
@@ -322,7 +342,7 @@ export function OnboardingStage({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-8 text-xs"
+                  className="h-9 rounded-xl text-sm"
                   onClick={skip}
                 >
                   {mode === "partial"
@@ -331,33 +351,33 @@ export function OnboardingStage({
                 </Button>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {index > 0 && (
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 text-xs"
+                  className="h-9 rounded-xl text-sm"
                   disabled={busy}
                   onClick={() => setCurrentId(flow[index - 1].id)}
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   {t("common.back")}
                 </Button>
               )}
               <Button
                 size="sm"
-                variant="outline"
-                className="h-8 border-accent-brand/40 text-xs text-accent-brand hover:bg-accent-brand/10 hover:text-accent-brand"
+                variant="default"
+                className="h-9 rounded-xl px-4 text-sm font-semibold shadow-md"
                 disabled={busy || !stepCanContinue}
                 onClick={() => void goNext()}
               >
-                {busy && <Loader2 size={13} className="animate-spin" />}
+                {busy && <Loader2 size={14} className="animate-spin" />}
                 {isLast ? t("onboarding.finish") : t("onboarding.next")}
-                {!isLast && !busy && <ArrowRight size={13} />}
+                {!isLast && !busy && <ArrowRight size={14} />}
               </Button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </OnboardingStageContext.Provider>
   );
