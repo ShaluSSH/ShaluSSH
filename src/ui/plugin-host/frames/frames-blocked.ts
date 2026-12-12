@@ -12,7 +12,7 @@ import { docsUrl } from "@/lib/docs";
 import { frameUrl } from "./frame-connection";
 
 // The title of core's frame page (frame.html at the repo root).
-const FRAME_PAGE_MARK = "<title>Termix plugin</title>";
+const FRAME_PAGE_MARK = "<title>ShaluSSH plugin</title>";
 
 let probe: Promise<boolean> | null = null;
 let warned = false;

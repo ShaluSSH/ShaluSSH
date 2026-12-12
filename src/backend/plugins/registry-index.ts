@@ -25,6 +25,7 @@ import {
   youtubeVideoId,
 } from "@termix-ssh/plugin-sdk/manifest";
 import { getLocalVersion } from "../utils/app-version.js";
+import { resolveEngineCoreVersion } from "./manifest.js";
 import {
   isBlockedAddress,
   safeOutboundFetch,
@@ -347,7 +348,9 @@ export function neededTermix(
 ): string | null {
   const range = release.engine?.termix;
   if (!range) return null;
-  return isTermixCompatible(range, getLocalVersion()) ? null : range;
+  return isTermixCompatible(range, resolveEngineCoreVersion(getLocalVersion()))
+    ? null
+    : range;
 }
 
 /** Whether this build can run a release: its API and its engine ranges. */

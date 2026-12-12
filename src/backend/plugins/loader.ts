@@ -19,6 +19,7 @@ import { pluginLogger } from "../utils/logger.js";
 import {
   isTermixCompatible,
   parseManifest,
+  resolveEngineCoreVersion,
   validateThemeCss,
 } from "./manifest.js";
 import {
@@ -284,7 +285,12 @@ export class PluginLoader {
       );
     }
 
-    if (!isTermixCompatible(manifest.engine.termix, getLocalVersion())) {
+    if (
+      !isTermixCompatible(
+        manifest.engine.termix,
+        resolveEngineCoreVersion(getLocalVersion()),
+      )
+    ) {
       throw new Error(
         `Plugin ${manifest.id} needs Termix ${manifest.engine.termix}, but this is ${getLocalVersion()}`,
       );

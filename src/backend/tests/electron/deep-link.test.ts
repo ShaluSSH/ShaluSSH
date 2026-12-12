@@ -6,7 +6,10 @@ const { parseLink, linksFromArgv, createLinkQueue } =
   require("../../../../electron/deep-link.cjs") as typeof import("../../../../electron/deep-link.cjs");
 
 describe("desktop deep links", () => {
-  it("takes only sane termix:// links", () => {
+  it("takes only sane shalussh:// and termix:// links", () => {
+    expect(parseLink("shalussh://connect?host=web-1")).toBe(
+      "shalussh://connect?host=web-1",
+    );
     expect(parseLink("termix://connect?host=web-1")).toBe(
       "termix://connect?host=web-1",
     );
@@ -20,14 +23,14 @@ describe("desktop deep links", () => {
   it("reads links and --host from a command line", () => {
     expect(
       linksFromArgv([
-        "C:/Termix/Termix.exe",
+        "C:/ShaluSSH/ShaluSSH.exe",
         "--host=12",
         "--host=abc",
-        "termix://connect?type=rdp",
+        "shalussh://connect?type=rdp",
       ]),
     ).toEqual([
-      { url: "termix://host/12", source: "command-line" },
-      { url: "termix://connect?type=rdp", source: "os-scheme" },
+      { url: "shalussh://host/12", source: "command-line" },
+      { url: "shalussh://connect?type=rdp", source: "os-scheme" },
     ]);
   });
 

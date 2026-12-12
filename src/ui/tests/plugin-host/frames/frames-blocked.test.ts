@@ -11,7 +11,7 @@ import {
 } from "@/plugin-host/frames/frames-blocked";
 
 const fetchMock = vi.fn();
-const FRAME = "<html><head><title>Termix plugin</title></head></html>";
+const FRAME = "<html><head><title>ShaluSSH plugin</title></head></html>";
 
 beforeEach(() => {
   resetFramesBlocked();
@@ -87,7 +87,7 @@ describe("frame page mark", () => {
   it("is still in core's frame page", async () => {
     const { readFileSync } = await import("node:fs");
     expect(readFileSync("frame.html", "utf8")).toContain(
-      "<title>Termix plugin</title>",
+      "<title>ShaluSSH plugin</title>",
     );
   });
 });
