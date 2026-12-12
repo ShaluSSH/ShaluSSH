@@ -8,7 +8,6 @@ import {
   groupChanges,
   mergeReleaseNotes,
   safeExternalUrl,
-  youtubeEmbedUrl,
   type PluginEntry,
   type ReleaseRow,
 } from "./plugin-model";
@@ -203,30 +202,7 @@ export function PluginReleaseNotes({ plugin }: { plugin: PluginEntry }) {
   );
 }
 
-/** The plugin's YouTube video. Nothing is loaded when it has none. */
-export function PluginVideo({
-  videoId,
-  name,
-}: {
-  videoId?: string;
-  name: string;
-}) {
-  const { t } = useTranslation();
-  const src = youtubeEmbedUrl(videoId);
-  if (!src) return null;
-
-  return (
-    <div className="aspect-video w-full bg-black">
-      <iframe
-        src={src}
-        title={t("plugins.manager.videoTitle", { name })}
-        className="size-full"
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        allowFullScreen
-      />
-    </div>
-  );
+/** YouTube video embeds are disabled in ShaluSSH. */
+export function PluginVideo(_props: { videoId?: string; name: string }) {
+  return null;
 }

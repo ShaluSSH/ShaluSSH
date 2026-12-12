@@ -24,7 +24,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "bg-popover text-muted-foreground inline-flex h-8 w-fit items-center justify-center rounded-none border border-border",
+        "bg-popover text-muted-foreground inline-flex h-8 w-fit items-center justify-center rounded-lg border border-border",
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "data-[state=active]:bg-accent-brand/10 data-[state=active]:text-accent-brand focus-visible:ring-ring/50 text-muted-foreground data-[state=inactive]:hover:text-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-none px-2.5 py-1 text-xs font-medium not-first:border-l not-first:border-border whitespace-nowrap transition-[color,box-shadow] duration-200 focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-[state=active]:bg-accent-brand/10 data-[state=active]:text-accent-brand focus-visible:ring-ring/50 text-muted-foreground data-[state=inactive]:hover:text-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium not-first:border-l not-first:border-border whitespace-nowrap transition-[color,box-shadow] duration-200 focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

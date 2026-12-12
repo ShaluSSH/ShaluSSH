@@ -49,7 +49,7 @@ describe("LookSettings", () => {
       screen
         .getByRole("link", { name: "looks.installHelp" })
         .getAttribute("href"),
-    ).toBe("https://docs.termix.site/guide/looks#get-more");
+    ).toBe("https://github.com/ShaluSSH/ShaluSSH");
   });
 
   it("lists every layout and saves the user's pick", () => {

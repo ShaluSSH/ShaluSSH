@@ -818,7 +818,7 @@ router.post("/internal/auto-session", async (req, res) => {
 
     const token = await authManager.generateJWTToken(userRecord.id, {
       deviceType: "desktop",
-      deviceInfo: "Termix Desktop (local)",
+      deviceInfo: "ShaluSSH Desktop (local)",
       rememberMe: true,
     });
 

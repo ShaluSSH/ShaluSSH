@@ -1333,7 +1333,7 @@ export function Auth({ onLogin }: AuthProps) {
           />
 
           <div className="flex flex-1 items-center justify-center p-6 overflow-y-auto relative">
-            <div className="w-full max-w-[380px] flex flex-col gap-6 border border-border bg-card p-5">
+            <div className="w-full max-w-[390px] flex flex-col gap-6 rounded-2xl border border-border bg-card/80 p-6 shadow-2xl backdrop-blur-xl">
               <CompactBrand logo={branding.logo} appName={branding.appName} />
               <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
@@ -1407,7 +1407,7 @@ export function Auth({ onLogin }: AuthProps) {
 
         {/* Right panel */}
         <div className="flex flex-1 items-center justify-center p-6 overflow-y-auto relative">
-          <div className="w-full max-w-[380px] flex flex-col gap-6 border border-border bg-card p-5">
+          <div className="w-full max-w-[390px] flex flex-col gap-6 rounded-2xl border border-border bg-card/80 p-6 shadow-2xl backdrop-blur-xl">
             <CompactBrand logo={branding.logo} appName={branding.appName} />
             {/* TOTP view */}
             {view === "second-factor" && (

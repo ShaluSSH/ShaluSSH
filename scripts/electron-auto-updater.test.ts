@@ -79,7 +79,7 @@ describe("resolveRelease", () => {
       version: "26.10.3",
       channel: "latest",
       feedUrl:
-        "https://github.com/Termix-SSH/Termix/releases/download/v26.10.3",
+        "https://github.com/ShaluSSH/ShaluSSH/releases/download/v26.10.3",
     });
   });
 
@@ -329,7 +329,7 @@ describe("createUpdater", () => {
     const state = await updater.check();
     expect(auto.setFeedURL).toHaveBeenCalledWith({
       provider: "generic",
-      url: "https://github.com/Termix-SSH/Termix/releases/download/v26.10.2",
+      url: "https://github.com/ShaluSSH/ShaluSSH/releases/download/v26.10.2",
     });
     expect(auto.autoDownload).toBe(false);
     expect(auto.allowDowngrade).toBe(false);
@@ -469,7 +469,7 @@ describe("createUpdater", () => {
       error: "The update did not pass the signature check",
     });
     expect(state.releaseUrl).toMatch(
-      /^https:\/\/github\.com\/Termix-SSH\/Termix\/releases\/tag\/v/,
+      /^https:\/\/github\.com\/ShaluSSH\/ShaluSSH\/releases\/tag\/v/,
     );
     expect(auto.checkForUpdates).not.toHaveBeenCalled();
     expect((await updater.download()).status).toBe("available");

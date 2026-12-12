@@ -193,7 +193,7 @@ export function EmptyPanePicker({
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("splitScreen.searchHosts")}
               aria-label={t("splitScreen.searchHosts")}
-              className="h-8 rounded-none pl-7 text-xs"
+              className="h-8 rounded-lg pl-7 text-xs"
             />
           </div>
           {shownHosts.length === 0 ? (
@@ -250,7 +250,7 @@ export function EmptyPanePicker({
         <Button
           variant="ghost"
           size="sm"
-          className="self-start rounded-none text-xs text-muted-foreground"
+          className="self-start rounded-lg text-xs text-muted-foreground"
           onClick={onClosePane}
         >
           <X className="size-3" />

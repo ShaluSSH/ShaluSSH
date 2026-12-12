@@ -22,7 +22,7 @@ interface TOTPDialogProps {
 }
 
 const CODE_INPUT =
-  "rounded-none bg-muted/50 border-border text-center text-sm tracking-widest";
+  "rounded-lg bg-muted/50 border-border text-center text-sm tracking-widest";
 
 export function TOTPDialog({
   isOpen,
@@ -112,7 +112,7 @@ export function TOTPDialog({
               autoComplete="current-password"
               autoFocus
               placeholder={t("placeholders.enterPassword")}
-              className="rounded-none bg-muted/50 border-border text-sm"
+              className="rounded-lg bg-muted/50 border-border text-sm"
             />
           ) : isMenu ? (
             <Input

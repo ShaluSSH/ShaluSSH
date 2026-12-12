@@ -53,10 +53,10 @@ export type {
 const SHALUSSH_ENGINE_BASE_VERSION = "26.12.1";
 
 /**
- * ShaluSSH 26.1.x is forked from Termix 26.12.1; map it to that engine
- * baseline when evaluating plugin `engine.termix` compatibility ranges.
+ * ShaluSSH 26.1.x / 26.2.x is forked from Termix 26.12.1; map it to that
+ * engine baseline when evaluating plugin `engine.termix` compatibility ranges.
  */
 export function resolveEngineCoreVersion(version: string | null): string | null {
   if (!version) return null;
-  return /^26\.1\./.test(version) ? SHALUSSH_ENGINE_BASE_VERSION : version;
+  return /^26\.[12]\./.test(version) ? SHALUSSH_ENGINE_BASE_VERSION : version;
 }

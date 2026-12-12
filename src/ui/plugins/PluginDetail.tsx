@@ -57,7 +57,8 @@ import {
 import { openPluginSettings } from "./open-plugins";
 import { openDiagnostics } from "@/diagnostics/open-diagnostics";
 import { hasSettingsPage } from "@/settings/settings-fields-util";
-import { PluginReleaseNotes, PluginVideo } from "./PluginReleaseNotes";
+import { CORE_REPO_URL } from "@/lib/issue-url";
+import { PluginReleaseNotes } from "./PluginReleaseNotes";
 import type { PluginsManager } from "./use-plugins-manager";
 
 const LINK_ROW =
@@ -94,16 +95,25 @@ export function PluginDetail({
   const hasSettings =
     plugin.installed &&
     hasSettingsPage(plugin as Parameters<typeof hasSettingsPage>[0], true);
-  const issueUrl = reportIssueUrl(
-    plugin,
-    import.meta.env.VITE_APP_VERSION || undefined,
-  );
-  const featureUrl = requestFeatureUrl(plugin);
+  const issueUrl =
+    plugin.source === "official" || plugin.source === "bundled"
+      ? `${CORE_REPO_URL}/issues/new`
+      : reportIssueUrl(plugin, import.meta.env.VITE_APP_VERSION || undefined);
+  const featureUrl =
+    plugin.source === "official" || plugin.source === "bundled"
+      ? null
+      : requestFeatureUrl(plugin);
   const feedbackUrl = plugin.isBeta
     ? betaFeedbackUrl(plugin, import.meta.env.VITE_APP_VERSION || undefined)
     : null;
-  const docsUrl = safeExternalUrl(plugin.docs);
-  const repositoryUrl = safeExternalUrl(plugin.repository);
+  const rawDocsUrl = safeExternalUrl(plugin.docs);
+  const docsUrl =
+    rawDocsUrl && !/termix\.site/i.test(rawDocsUrl) ? rawDocsUrl : null;
+  const rawRepoUrl = safeExternalUrl(plugin.repository);
+  const repositoryUrl =
+    rawRepoUrl && !/github\.com\/Termix-SSH/i.test(rawRepoUrl)
+      ? rawRepoUrl
+      : CORE_REPO_URL;
   const tryableBeta = betaToTry(plugin);
 
   return (
@@ -283,8 +293,6 @@ export function PluginDetail({
 
       <div className="grid grid-cols-1 lg:grid-cols-3">
         <TileStack className="-mb-px border-border lg:col-span-2 lg:border-r">
-          <PluginVideo videoId={plugin.videoId} name={plugin.name} />
-
           {plugin.features.length > 0 && (
             <SectionCard title={t("plugins.manager.features")} icon={null}>
               <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 py-3 sm:grid-cols-2">

@@ -164,10 +164,10 @@ export function ShaluSocialLinks({
             rel="noopener noreferrer"
             title={`${item.label} — ${item.handle}`}
             className={cn(
-              "group flex items-center gap-2 border border-border/80 bg-background/60 transition-colors hover:border-accent-brand/60 hover:bg-accent-brand/10 hover:text-foreground",
+              "group flex items-center gap-2 rounded-xl border border-border bg-background/50 backdrop-blur-md transition-all duration-150 hover:border-accent-brand/60 hover:bg-accent-brand/12 hover:text-foreground",
               compact
-                ? "px-2 py-1 text-[11px] text-muted-foreground"
-                : "justify-between px-2.5 py-2 text-xs text-foreground",
+                ? "rounded-lg px-2.5 py-1 text-[11px] text-muted-foreground"
+                : "justify-between px-3 py-2 text-xs text-foreground",
             )}
           >
             <span className="flex min-w-0 items-center gap-2">
@@ -198,20 +198,20 @@ export function AboutShaluDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md border border-border bg-card p-5">
+      <DialogContent className="sm:max-w-md rounded-2xl border border-border bg-card/85 p-6 backdrop-blur-xl">
         <DialogHeader>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3.5">
             <img
               src="./icon.svg"
               alt="ShaluSSH Logo"
-              className="size-11 shrink-0"
+              className="size-12 shrink-0 rounded-2xl shadow-md"
             />
             <div className="flex flex-col gap-0.5">
               <div className="flex items-center gap-2">
                 <DialogTitle className="text-base font-bold tracking-wide">
                   ShaluSSH
                 </DialogTitle>
-                <span className="border border-accent-brand/40 bg-accent-brand/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-brand">
+                <span className="rounded-full border border-accent-brand/40 bg-accent-brand/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-brand">
                   v{APP_VERSION}
                 </span>
               </div>

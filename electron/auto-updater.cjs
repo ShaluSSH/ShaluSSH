@@ -6,7 +6,7 @@
 
 const path = require("path");
 
-const REPO = "Termix-SSH/Termix";
+const REPO = "ShaluSSH/ShaluSSH";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const DOWNLOAD_BASE = `https://github.com/${REPO}/releases/download/`;
 const MODES = ["automatic", "prompt", "never"];

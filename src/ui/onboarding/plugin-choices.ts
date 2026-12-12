@@ -26,7 +26,7 @@ export function defaultChoices(
       ) {
         return [plugin.id, currentChoice(plugin)];
       }
-      if (plugin.consent) return [plugin.id, "enabled"];
+      if (plugin.consent) return [plugin.id, "disabled"];
       return [plugin.id, plugin.recommended ? "enabled" : "disabled"];
     }),
   );

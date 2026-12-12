@@ -274,11 +274,11 @@ export function OnboardingStage({
             )}
           </div>
 
-          <div className="flex gap-1">
+          <div className="flex gap-1.5">
             {flow.map((s, i) => (
               <div
                 key={s.id}
-                className={`h-0.5 flex-1 ${
+                className={`h-1 flex-1 rounded-full transition-colors ${
                   i <= index ? "bg-accent-brand" : "bg-muted-foreground/20"
                 }`}
               />
@@ -288,17 +288,17 @@ export function OnboardingStage({
           <SurfaceScope
             kind="tab"
             onEditingChange={(editing) => setViewOpen(!!editing)}
-            className={`relative flex flex-col border border-border bg-card ${
+            className={`relative flex flex-col rounded-2xl border border-border bg-card/80 shadow-2xl backdrop-blur-xl ${
               viewOpen ? "min-h-[70vh]" : ""
             }`}
           >
-            <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-              {Icon && <Icon size={14} className="text-muted-foreground" />}
-              <span className="flex-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <div className="flex items-center gap-2 border-b border-border px-5 py-3">
+              {Icon && <Icon size={14} className="text-accent-brand" />}
+              <span className="flex-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                 {t(step.titleKey)}
               </span>
             </div>
-            <div className="flex flex-col gap-3 px-3 py-4 md:px-4">
+            <div className="flex flex-col gap-3 px-4 py-5 md:px-6">
               {step.descriptionKey && (
                 <p className="text-xs text-muted-foreground">
                   {t(step.descriptionKey)}

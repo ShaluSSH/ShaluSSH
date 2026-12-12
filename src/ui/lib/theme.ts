@@ -91,14 +91,14 @@ export function applyFontSize(id: FontSizeId) {
 
 export const UI_FONTS: { id: UiFontId; label: string; family: string }[] = [
   {
+    id: "system-sans",
+    label: "System Sans",
+    family: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+  },
+  {
     id: "jetbrains-mono",
     label: "JetBrains Mono",
     family: '"JetBrains Mono Variable", monospace',
-  },
-  {
-    id: "system-sans",
-    label: "System Sans",
-    family: "ui-sans-serif, system-ui, sans-serif",
   },
   {
     id: "fira-code",

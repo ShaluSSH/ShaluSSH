@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Check, Download, PlayCircle, Power } from "lucide-react";
+import { Check, Download, Power } from "lucide-react";
 import type { OnboardingStepProps } from "@termix-ssh/plugin-sdk/frontend";
 import { Button } from "@/components/button";
 import { LoadingState } from "@/components/loading-state";
@@ -12,11 +12,7 @@ import { resolveLayoutId } from "@/look/resolve-look";
 import { usePluginStore } from "@/plugin-host/plugin-store";
 import { PluginConsentPrompt } from "@/plugins/PluginConsentPrompt";
 import { PluginIconBox } from "@/plugins/plugin-bits";
-import {
-  isLayoutOffer,
-  layoutPreviewUrl,
-  youtubeWatchUrl,
-} from "@/plugins/plugin-model";
+import { isLayoutOffer, layoutPreviewUrl } from "@/plugins/plugin-model";
 import { usePluginsManager } from "@/plugins/use-plugins-manager";
 import { ONBOARDING_ADMIN_PERMISSION } from "../onboarding-flow";
 
@@ -54,18 +50,8 @@ function LayoutPicture({
   );
 }
 
-function VideoLink({ videoId }: { videoId?: string }) {
-  const { t } = useTranslation();
-  const href = youtubeWatchUrl(videoId);
-  if (!href) return null;
-  return (
-    <Button size="xs" variant="outline" asChild>
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        <PlayCircle />
-        {t("onboarding.layoutVideo")}
-      </a>
-    </Button>
-  );
+function VideoLink(_props: { videoId?: string }) {
+  return null;
 }
 
 function LayoutCard({

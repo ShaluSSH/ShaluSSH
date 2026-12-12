@@ -157,16 +157,13 @@ describe("LayoutStep", () => {
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("links to the layout's video when it has one", () => {
+  it("does not render external video links on layout cards", () => {
     render(<LayoutStep {...props} />);
-    const links = screen.getAllByRole("link", {
-      name: /onboarding.layoutVideo/,
-    });
-    expect(links).toHaveLength(1);
-    expect(links[0].getAttribute("href")).toBe(
-      "https://www.youtube.com/watch?v=abcdefghijk",
-    );
-    expect(links[0].getAttribute("target")).toBe("_blank");
+    expect(
+      screen.queryAllByRole("link", {
+        name: /onboarding.layoutVideo/,
+      }),
+    ).toHaveLength(0);
   });
 
   it("switches layout on click", () => {
@@ -194,10 +191,8 @@ describe("LayoutStep", () => {
     expect(screen.getByText("onboarding.layoutChangeLaterAdmin")).toBeTruthy();
     expect(screen.getByText("Grid")).toBeTruthy();
     expect(
-      screen
-        .getAllByRole("link", { name: /onboarding.layoutVideo/ })
-        .map((a) => a.getAttribute("href")),
-    ).toContain("https://www.youtube.com/watch?v=zyxwvutsrqp");
+      screen.queryAllByRole("link", { name: /onboarding.layoutVideo/ }),
+    ).toHaveLength(0);
     expect(
       [...document.querySelectorAll("img")].map((i) => i.getAttribute("src")),
     ).toContain(

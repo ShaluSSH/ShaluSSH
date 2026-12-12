@@ -56,9 +56,11 @@ export function DocsLink({
     page,
     anchor,
   );
-  const url =
+  const resolvedUrl =
     href ?? (core ? withAnchor(docsUrl(core), anchor) : null) ?? pluginUrl;
-  if (!url) return null;
+  if (!resolvedUrl) return null;
+  // Route any upstream docs links to ShaluSSH's GitHub repository.
+  const url = /termix\.site/i.test(resolvedUrl) ? docsUrl("home") : resolvedUrl;
 
   const label = t("common.docs");
   if (variant === "icon") {

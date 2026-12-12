@@ -37,9 +37,10 @@ export const CORE_STEPS: OnboardingStepDef[] = [
     Component: LayoutStep,
     audience: "all",
     position: 20,
-    // Nothing to pick with one layout, unless an admin can add more.
+    // Keep first-time setup to a single simple step; full layout picker stays available in Setup Wizard / Settings.
     isRelevant: (ctx) =>
-      listLayouts().length > 1 || (ctx.isAdmin && !ctx.pluginsManagedElsewhere),
+      ctx.mode === "rerun" &&
+      (listLayouts().length > 1 || (ctx.isAdmin && !ctx.pluginsManagedElsewhere)),
   },
   {
     id: "desktop-updates",
@@ -49,8 +50,9 @@ export const CORE_STEPS: OnboardingStepDef[] = [
     Component: DesktopUpdatesStep,
     audience: "all",
     position: 25,
-    // App Store builds have no updater.
-    isRelevant: (ctx) => ctx.isDesktop && desktopUpdates() !== null,
+    // Updater defaults to prompt; only show in Setup Wizard rerun.
+    isRelevant: (ctx) =>
+      ctx.mode === "rerun" && ctx.isDesktop && desktopUpdates() !== null,
   },
   {
     id: "security",

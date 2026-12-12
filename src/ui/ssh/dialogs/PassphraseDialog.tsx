@@ -57,7 +57,7 @@ export function PassphraseDialog({
             name="passphrase"
             autoFocus
             placeholder={t("placeholders.keyPassword")}
-            className="rounded-none bg-muted/50 border-border text-xs"
+            className="rounded-lg bg-muted/50 border-border text-xs"
           />
           <p className="text-[10px] text-muted-foreground">
             {t("auth.passphraseRequiredDescription")}

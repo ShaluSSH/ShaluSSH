@@ -164,16 +164,16 @@ export function SSHAuthDialog({
             value={authTab}
             onValueChange={(v) => setAuthTab(v as "password" | "key")}
           >
-            <TabsList className="w-full rounded-none">
+            <TabsList className="w-full rounded-lg">
               <TabsTrigger
                 value="password"
-                className="flex-1 rounded-none text-[10px] font-bold uppercase tracking-widest"
+                className="flex-1 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 {t("credentials.password")}
               </TabsTrigger>
               <TabsTrigger
                 value="key"
-                className="flex-1 rounded-none text-[10px] font-bold uppercase tracking-widest"
+                className="flex-1 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 {t("credentials.sshKey")}
               </TabsTrigger>
@@ -188,7 +188,7 @@ export function SSHAuthDialog({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoFocus
-                className="rounded-none bg-muted/50 border-border text-xs"
+                className="rounded-lg bg-muted/50 border-border text-xs"
               />
               <p className="text-[10px] text-muted-foreground">
                 {t("auth.sshPasswordDescription")}
@@ -211,7 +211,7 @@ export function SSHAuthDialog({
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full justify-start rounded-none text-[10px] font-bold uppercase tracking-widest border-border"
+                    className="w-full justify-start rounded-lg text-[10px] font-bold uppercase tracking-widest border-border"
                   >
                     <Upload className="size-3.5 mr-2" />
                     <span className="truncate">
@@ -256,7 +256,7 @@ export function SSHAuthDialog({
                   placeholder={t("placeholders.keyPassword")}
                   value={keyPassword}
                   onChange={(e) => setKeyPassword(e.target.value)}
-                  className="rounded-none bg-muted/50 border-border text-xs"
+                  className="rounded-lg bg-muted/50 border-border text-xs"
                 />
                 <p className="text-[10px] text-muted-foreground">
                   {t("auth.sshKeyPasswordDescription")}
@@ -270,7 +270,7 @@ export function SSHAuthDialog({
                   placeholder={t("placeholders.enterPassword")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="rounded-none bg-muted/50 border-border text-xs"
+                  className="rounded-lg bg-muted/50 border-border text-xs"
                 />
               </div>
             </TabsContent>

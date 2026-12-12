@@ -39,7 +39,7 @@ export const BUILTIN_THEMES: readonly ThemeDef[] = [
     id: "dark",
     label: "newUi.sidebar.userProfile.themeDark",
     mode: "dark",
-    swatch: { background: "#11141a", panel: "#181d26", text: "#e2e8f0" },
+    swatch: { background: "#0b0f17", panel: "#141b2a", text: "#e6edf7" },
   },
 ];
 

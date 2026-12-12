@@ -98,7 +98,7 @@ export function useAppearanceSettings() {
   );
   const [uiFont, setUiFontState] = useState<UiFontId>(
     () =>
-      (localStorage.getItem("termix-ui-font") as UiFontId) ?? "jetbrains-mono",
+      (localStorage.getItem("termix-ui-font") as UiFontId) ?? "system-sans",
   );
   const [language, setLanguageState] = useState(() =>
     normalizeLanguageCode(localStorage.getItem("i18nextLng")),

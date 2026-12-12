@@ -28,7 +28,7 @@ export function SectionCard({
       data-tile-card=""
       data-setting-row={rowId}
       className={cn(
-        "flex flex-col overflow-hidden",
+        "flex flex-col overflow-hidden rounded-xl bg-card/65 backdrop-blur-md",
         !tiled && "border border-border",
         className,
       )}

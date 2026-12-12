@@ -12,11 +12,10 @@ export function securityTxt(now = new Date()): string {
   const expires = new Date(now.getTime() + 180 * DAY);
   expires.setUTCHours(0, 0, 0, 0);
   return [
-    "Contact: https://github.com/Termix-SSH/Termix/security/advisories/new",
+    "Contact: https://github.com/ShaluSSH/ShaluSSH/security/advisories/new",
     `Expires: ${expires.toISOString()}`,
-    "Acknowledgments: https://docs.termix.site/security#thanks",
     "Preferred-Languages: en",
-    "Policy: https://docs.termix.site/security",
+    "Policy: https://github.com/ShaluSSH/ShaluSSH",
     "",
   ].join("\n");
 }

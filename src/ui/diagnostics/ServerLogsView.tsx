@@ -102,7 +102,7 @@ export function ServerLogsView() {
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `termix-server-log-${new Date().toISOString().replace(/[:]/g, "-").replace(/\..+$/, "")}.log`;
+    link.download = `shalussh-server-log-${new Date().toISOString().replace(/[:]/g, "-").replace(/\..+$/, "")}.log`;
     document.body.appendChild(link);
     link.click();
     link.remove();

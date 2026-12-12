@@ -85,7 +85,7 @@ export function BrowserSignInDialog({
               type="text"
               value={url}
               readOnly
-              className="rounded-none bg-muted/50 border-border text-xs font-mono flex-1"
+              className="rounded-lg bg-muted/50 border-border text-xs font-mono flex-1"
             />
             <button
               type="button"

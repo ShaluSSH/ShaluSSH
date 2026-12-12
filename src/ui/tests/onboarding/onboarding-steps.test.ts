@@ -55,7 +55,6 @@ describe("CORE_STEPS", () => {
   it("opens on the plugin picker for an admin on a fresh install", () => {
     expect(ids(ctx({ isAdmin: true, pluginSetupPending: true }))).toEqual([
       "plugins",
-      "layout",
     ]);
   });
 
@@ -90,9 +89,10 @@ describe("CORE_STEPS", () => {
         { id: "simple", label: "Simple", pluginId: "b" },
       ]);
 
-    it("shows to everyone when there is more than one layout", () => {
+    it("shows to everyone in rerun mode when there is more than one layout", () => {
       two();
-      expect(ids(ctx())).toEqual(["layout"]);
+      expect(ids(ctx({ mode: "rerun" }))).toEqual(["layout"]);
+      expect(ids(ctx())).not.toContain("layout");
     });
 
     it("skips a non-admin with only one layout", () => {
@@ -100,20 +100,23 @@ describe("CORE_STEPS", () => {
       expect(ids(ctx())).not.toContain("layout");
     });
 
-    it("shows to an admin with one layout, who can install more", () => {
-      expect(ids(ctx({ isAdmin: true }))).toContain("layout");
+    it("shows to an admin with one layout in rerun mode, who can install more", () => {
+      expect(ids(ctx({ mode: "rerun", isAdmin: true }))).toContain("layout");
+      expect(ids(ctx({ isAdmin: true }))).not.toContain("layout");
     });
 
     it("skips an admin on a linked desktop with one layout", () => {
       expect(
-        ids(ctx({ isAdmin: true, pluginsManagedElsewhere: true })),
+        ids(ctx({ mode: "rerun", isAdmin: true, pluginsManagedElsewhere: true })),
       ).not.toContain("layout");
     });
 
-    it("comes right after the plugin picker", () => {
+    it("comes right after the plugin picker in rerun mode", () => {
       two();
       expect(
-        ids(ctx({ isAdmin: true, pluginSetupPending: true })).slice(0, 2),
+        ids(
+          ctx({ mode: "rerun", isAdmin: true, pluginSetupPending: true }),
+        ).slice(0, 2),
       ).toEqual(["plugins", "layout"]);
     });
   });
@@ -122,12 +125,15 @@ describe("CORE_STEPS", () => {
     expect(CORE_STEPS.find((s) => s.id === "plugins")?.required).toBe(true);
   });
 
-  it("asks how the desktop app updates when it has an updater", () => {
+  it("asks how the desktop app updates when it has an updater in rerun mode", () => {
     const win = window as unknown as { electronAPI?: unknown };
     win.electronAPI = { isElectron: true, updates: {} };
     try {
-      expect(ids(ctx({ isDesktop: true }))).toEqual(["desktop-updates"]);
-      expect(ids(ctx())).not.toContain("desktop-updates");
+      expect(ids(ctx({ mode: "rerun", isDesktop: true }))).toEqual([
+        "desktop-updates",
+      ]);
+      expect(ids(ctx({ isDesktop: true }))).not.toContain("desktop-updates");
+      expect(ids(ctx({ mode: "rerun" }))).not.toContain("desktop-updates");
     } finally {
       delete win.electronAPI;
     }

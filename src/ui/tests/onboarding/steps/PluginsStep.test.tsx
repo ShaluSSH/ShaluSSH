@@ -49,12 +49,12 @@ const LIST: OnboardingPluginList = {
 };
 
 describe("defaultChoices", () => {
-  it("keeps recommended plugins on and the rest off on a fresh install", () => {
+  it("keeps recommended plugins on and telemetry/optional off on a fresh install", () => {
     expect(defaultChoices(LIST)).toEqual({
       term: "enabled",
       base: "disabled",
       addon: "disabled",
-      stats: "enabled",
+      stats: "disabled",
     });
   });
 
@@ -87,7 +87,50 @@ describe("PluginsStep", () => {
     loader.syncPlugins.mockClear();
   });
 
-  async function renderStep() {
+  async function renderStep(expand = true) {
+    render(
+      <PluginsStep
+        mode="full"
+        isAdmin
+        isDesktop={false}
+        shellReady={false}
+        setCanContinue={() => {}}
+        setBeforeNext={(fn) => {
+          beforeNext = fn;
+        }}
+      />,
+    );
+    if (expand) {
+      const customize = await screen.findByRole("button", {
+        name: "Customize modules",
+      });
+      fireEvent.click(customize);
+      await screen.findByText("TERM");
+    } else {
+      await screen.findByText("Welcome to ShaluSSH");
+    }
+    // findByText resolves on the DOM change, before the effect that hands
+    // over the loaded apply has run. Flush it so beforeNext is never stale.
+    await act(async () => {});
+  }
+
+  it("shows a simplified welcome view on a fresh install until expanded", async () => {
+    await renderStep(false);
+    expect(screen.getByText("Welcome to ShaluSSH")).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Customize modules" }),
+    ).toBeTruthy();
+  });
+
+  it("groups plugins by category and puts consent plugins in their own section", async () => {
+    await renderStep();
+    expect(screen.getByText("Terminal")).toBeTruthy();
+    expect(screen.getByText("Infrastructure")).toBeTruthy();
+    expect(screen.getByRole("checkbox")).toHaveProperty("checked", false);
+  });
+
+  it("tells an upgrading admin that nothing changes unless they say so", async () => {
+    api.getOnboardingPlugins.mockResolvedValue({ ...LIST, reason: "upgrade" });
     render(
       <PluginsStep
         mode="full"
@@ -101,21 +144,7 @@ describe("PluginsStep", () => {
       />,
     );
     await screen.findByText("TERM");
-    // findByText resolves on the DOM change, before the effect that hands
-    // over the loaded apply has run. Flush it so beforeNext is never stale.
     await act(async () => {});
-  }
-
-  it("groups plugins by category and puts consent plugins in their own section", async () => {
-    await renderStep();
-    expect(screen.getByText("Terminal")).toBeTruthy();
-    expect(screen.getByText("Infrastructure")).toBeTruthy();
-    expect(screen.getByRole("checkbox")).toHaveProperty("checked", true);
-  });
-
-  it("tells an upgrading admin that nothing changes unless they say so", async () => {
-    api.getOnboardingPlugins.mockResolvedValue({ ...LIST, reason: "upgrade" });
-    await renderStep();
     expect(screen.getByText(/onboarding.pluginsUpgradeNote/)).toBeTruthy();
   });
 
@@ -157,7 +186,7 @@ describe("PluginsStep", () => {
       term: "enabled",
       base: "disabled",
       addon: "disabled",
-      stats: "enabled",
+      stats: "disabled",
     });
     expect(loader.syncPlugins).toHaveBeenCalled();
   });
@@ -213,6 +242,9 @@ describe("PluginsStep", () => {
           setBeforeNext={() => {}}
         />
       </I18nextProvider>,
+    );
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Customize modules" }),
     );
     expect(await screen.findByText("终端")).toBeTruthy();
     expect(screen.getByText("终端插件")).toBeTruthy();

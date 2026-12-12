@@ -1,17 +1,13 @@
 import DOCS_PAGES from "./docs-pages.json";
 
-export const DOCS_URL = "https://docs.termix.site";
+export const DOCS_URL = "https://github.com/ShaluSSH/ShaluSSH";
 
-/**
- * Every core docs page the app links to. The docs site checks each one
- * exists, so add new links here rather than writing URLs inline.
- */
 export type DocsPage = keyof typeof DOCS_PAGES;
 
-/** Full URL of a core docs page. */
+/** Full URL for ShaluSSH documentation/repository on GitHub. */
 export function docsUrl(page: DocsPage = "home"): string {
-  const path = DOCS_PAGES[page] ?? "";
-  return path ? `${DOCS_URL}/${path}` : `${DOCS_URL}/`;
+  void page;
+  return DOCS_URL;
 }
 
 export { DOCS_PAGES };

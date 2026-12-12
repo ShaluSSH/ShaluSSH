@@ -9,7 +9,7 @@
 
 <h1>ShaluSSH</h1>
 
-<p><strong>v26.1.0</strong> — Modern, eye-friendly dark desktop SSH terminal &amp; server workspace</p>
+<p><strong>v26.2.0</strong> — Modern, eye-friendly dark frosted-glass SSH terminal &amp; server workspace</p>
 
 <p>
   <a href="https://github.com/ShaluSSH"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-ShaluSSH-38bdf8?style=flat&logo=github&labelColor=11141a" /></a>
@@ -24,9 +24,9 @@
 
 ## Overview
 
-**ShaluSSH** (`v26.1.0`) is a desktop-first, eye-friendly dark-mode SSH terminal and server management client forked from [Termix](https://github.com/Termix-SSH/Termix).
+**ShaluSSH** (`v26.2.0`) is a desktop-first, eye-friendly dark-mode SSH terminal and server management client forked from [Termix](https://github.com/Termix-SSH/Termix).
 
-- **Eye-Friendly Dark Modern Theme**: Deep slate-obsidian surfaces (`#11141a`), soft high-legibility slate text (`#e2e8f0`), and calm sky-cyan (`#38bdf8`) accents designed to eliminate glare during long terminal sessions.
+- **Termius-Style Dark Frosted Glass UI**: Deep midnight slate (`#0b0f17`), translucent frosted glass cards (`backdrop-blur`), smooth rounded surfaces, and calm sky-cyan (`#38bdf8`) accents designed for zero glare during long terminal sessions.
 - **Hosts & Credentials**: Organize hosts in nested folders with tags, Quick Connect, and encrypted per-user credential storage.
 - **Desktop Native**: Cross-platform Electron app with system tray, custom themed title bar, offline local database, and remote server sync.
 - **Plugin Ecosystem**: Supports SSH terminal tabs, split panes, SFTP/file manager, Docker management, tunnels, snippets, and custom themes/layouts.

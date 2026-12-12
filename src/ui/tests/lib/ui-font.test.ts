@@ -11,14 +11,14 @@ describe("applyUiFont", () => {
     applyUiFont("system-sans");
 
     expect(document.documentElement.style.getPropertyValue("--font-ui")).toBe(
-      "ui-sans-serif, system-ui, sans-serif",
+      'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
     );
     expect(localStorage.getItem("termix-ui-font")).toBe("system-sans");
   });
 
-  it("falls back to JetBrains Mono for an unknown stored value", () => {
+  it("falls back to system sans for an unknown stored value", () => {
     applyUiFont("unknown" as never);
 
-    expect(localStorage.getItem("termix-ui-font")).toBe("jetbrains-mono");
+    expect(localStorage.getItem("termix-ui-font")).toBe("system-sans");
   });
 });

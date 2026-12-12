@@ -129,16 +129,13 @@ describe("PluginReleaseNotes", () => {
 });
 
 describe("PluginVideo", () => {
-  it("embeds a YouTube id", async () => {
-    render(
+  it("renders nothing when YouTube embeds are disabled", async () => {
+    const { container } = render(
       <I18nextProvider i18n={await i18n()}>
         <PluginVideo videoId="dQw4w9WgXcQ" name="Docker" />
       </I18nextProvider>,
     );
-    const frame = screen.getByTitle("Docker video") as HTMLIFrameElement;
-    expect(frame.src).toBe(
-      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0",
-    );
+    expect(container.querySelector("iframe")).toBeNull();
   });
 
   it("loads nothing without a valid id", async () => {

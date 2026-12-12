@@ -50,9 +50,10 @@
 
 :root {
   --accent-brand: #38bdf8;
-  --motion-duration-micro: 110ms;
-  --motion-duration-panel: 220ms;
-  --motion-duration-context: 340ms;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --motion-duration-micro: 130ms;
+  --motion-duration-panel: 240ms;
+  --motion-duration-context: 360ms;
   --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --background: oklch(1 0 0);
@@ -78,7 +79,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --surface: oklch(0.97 0 0);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.1802 0.0043 128.73);
@@ -99,41 +100,41 @@
 }
 
 .dark {
-  --background: #11141a;
-  --foreground: #e2e8f0;
-  --card: #181d26;
-  --card-foreground: #e2e8f0;
-  --popover: #1a202b;
-  --popover-foreground: #e2e8f0;
-  --primary: #e2e8f0;
-  --primary-foreground: #11141a;
-  --secondary: #202734;
-  --secondary-foreground: #e2e8f0;
-  --surface: #151922;
-  --surface-dim: #12161d;
-  --muted: #1f2633;
-  --muted-foreground: #94a3b8;
-  --accent: #222938;
+  --background: #0b0f17;
+  --foreground: #e6edf7;
+  --card: rgba(20, 27, 42, 0.72);
+  --card-foreground: #e6edf7;
+  --popover: rgba(18, 25, 40, 0.88);
+  --popover-foreground: #e6edf7;
+  --primary: #e6edf7;
+  --primary-foreground: #0b0f17;
+  --secondary: rgba(31, 41, 61, 0.72);
+  --secondary-foreground: #e6edf7;
+  --surface: rgba(17, 23, 36, 0.74);
+  --surface-dim: rgba(13, 18, 29, 0.84);
+  --muted: rgba(30, 40, 60, 0.58);
+  --muted-foreground: #8ea0ba;
+  --accent: rgba(56, 189, 248, 0.12);
   --accent-foreground: #f1f5f9;
   --destructive: #f87171;
-  --border: #252d3d;
-  --input: oklch(0.92 0.01 250 / 12%);
+  --border: rgba(148, 163, 184, 0.14);
+  --input: rgba(148, 163, 184, 0.16);
   --ring: #38bdf8;
   --chart-1: #38bdf8;
   --chart-2: #2dd4bf;
   --chart-3: #818cf8;
   --chart-4: #fbbf24;
   --chart-5: #f472b6;
-  --sidebar: #141820;
-  --sidebar-foreground: #e2e8f0;
+  --sidebar: rgba(13, 18, 29, 0.82);
+  --sidebar-foreground: #e6edf7;
   --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #0b1120;
-  --sidebar-accent: #1e2532;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: #232a38;
+  --sidebar-primary-foreground: #09101d;
+  --sidebar-accent: rgba(56, 189, 248, 0.12);
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.12);
   --sidebar-ring: #38bdf8;
   --warning: #fbbf24;
-  --terminal-bg: #0e1116;
+  --terminal-bg: #090d14;
 }
 
 @layer base {
@@ -170,8 +171,52 @@
   body {
     @apply bg-background text-foreground font-mono antialiased;
   }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 88% 100%, rgba(45, 212, 191, 0.06), transparent 60%);
+  }
   html {
     @apply font-mono;
+  }
+
+  /* Termius-style frosted glass surfaces & smooth curved corners across core and plugins. */
+  .dark [data-slot="card"],
+  .dark [data-tile-card],
+  .dark [data-slot="popover-content"],
+  .dark [data-slot="dialog-content"],
+  .dark [data-slot="alert-dialog-content"],
+  .dark [data-slot="select-content"],
+  .dark .bg-card,
+  .dark .bg-popover,
+  .dark .bg-sidebar {
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+  }
+
+  /* Soften legacy sharp corners inside controls/cards without touching full-bleed layout wrappers. */
+  [data-slot="button"],
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"],
+  [data-slot="tabs-list"],
+  [data-slot="tabs-trigger"],
+  [data-slot="kbd"] {
+    border-radius: var(--radius-md);
+  }
+  [data-slot="card"],
+  [data-tile-card],
+  [data-slot="popover-content"],
+  [data-slot="select-content"] {
+    border-radius: var(--radius-xl);
+  }
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+  }
+  [data-slot="badge"] {
+    border-radius: 9999px;
   }
 }
 

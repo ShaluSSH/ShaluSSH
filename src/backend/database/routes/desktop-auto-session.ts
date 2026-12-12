@@ -91,7 +91,7 @@ export function extractBearerOrCookieToken(req: Request): string | undefined {
 
 export function isNativeTokenExportRequest(req: Request): boolean {
   const userAgent = req.get("user-agent") || "";
-  return /^(Termix-Mobile|Termix-Desktop)\//.test(userAgent);
+  return /^(Termix-Mobile|Termix-Desktop|ShaluSSH-Desktop)\//.test(userAgent);
 }
 
 /**

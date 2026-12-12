@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Info, Loader2 } from "lucide-react";
+import {
+  AlertTriangle,
+  FolderSync,
+  Info,
+  KeyRound,
+  Loader2,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import type { OnboardingStepProps } from "@termix-ssh/plugin-sdk/frontend";
 import { Button } from "@/components/button";
 import { PluginIconBox } from "@/plugins/plugin-bits";
@@ -40,6 +48,7 @@ const RANK: Record<PluginChoice, number> = {
 };
 
 export function PluginsStep({
+  mode,
   setCanContinue,
   setBeforeNext,
 }: OnboardingStepProps) {
@@ -49,6 +58,7 @@ export function PluginsStep({
     stage?.plugins ?? null,
   );
   const [loadError, setLoadError] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [choices, setChoices] = useState<Record<string, PluginChoice>>(() =>
     stage?.plugins ? defaultChoices(stage.plugins) : {},
   );
@@ -171,6 +181,98 @@ export function PluginsStep({
 
   const setChoice = (id: string, choice: PluginChoice) =>
     setChoices((prev) => ({ ...prev, [id]: choice }));
+
+  const simpleMode = mode === "full" && list.reason === "fresh" && !showAdvanced;
+
+  if (simpleMode) {
+    return (
+      <div className="flex flex-col gap-5 py-1">
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./icon.svg"
+            alt="ShaluSSH"
+            className="size-12 shrink-0 rounded-2xl shadow-md"
+          />
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-base font-semibold tracking-tight text-foreground">
+              Welcome to ShaluSSH
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Your sleek dark SSH workspace is ready with terminals, SFTP file transfer, snippets, and encrypted keys.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
+            <Terminal className="size-4 text-accent-brand" />
+            <span className="text-xs font-medium text-foreground">
+              SSH &amp; Snippets
+            </span>
+            <span className="text-[11px] leading-snug text-muted-foreground">
+              Multi-tab terminals, split panes, and reusable commands.
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
+            <FolderSync className="size-4 text-accent-brand" />
+            <span className="text-xs font-medium text-foreground">
+              SFTP &amp; Tunnels
+            </span>
+            <span className="text-[11px] leading-snug text-muted-foreground">
+              Built-in file manager, port forwarding, and host stats.
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface/60 p-3 backdrop-blur-md">
+            <KeyRound className="size-4 text-accent-brand" />
+            <span className="text-xs font-medium text-foreground">
+              Local Vault
+            </span>
+            <span className="text-[11px] leading-snug text-muted-foreground">
+              Encrypted hosts &amp; SSH keys stored safely on your device.
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-border/80 bg-muted/25 px-3 py-2">
+          <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
+            <Sparkles className="size-3.5 text-accent-brand shrink-0" />
+            {counts.enabled} essential modules selected · telemetry off
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowAdvanced(true)}
+            className="text-[11px] font-medium text-accent-brand hover:underline cursor-pointer shrink-0"
+          >
+            Customize modules
+          </button>
+        </div>
+
+        {applying && (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Loader2 size={14} className="animate-spin" />
+            {t("onboarding.pluginsApplying")}
+          </div>
+        )}
+
+        {failed.length > 0 && (
+          <div className="flex flex-col gap-1 rounded-xl border border-destructive/40 bg-destructive/10 p-2.5 text-[11px]">
+            <span className="flex items-center gap-1.5 font-medium text-destructive">
+              <AlertTriangle size={13} />
+              {t("onboarding.pluginsSomeFailed")}
+            </span>
+            {failed.map((f) => (
+              <span
+                key={`${f.id}:${f.error}`}
+                className="text-muted-foreground"
+              >
+                {f.id ? `${names.get(f.id) ?? f.id}: ${f.error}` : f.error}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">

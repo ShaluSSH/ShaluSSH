@@ -90,7 +90,7 @@ export function TitleBar() {
   return (
     <>
       <div
-        className="termix-titlebar fixed inset-x-0 top-0 z-[70] flex items-center bg-sidebar border-b border-border px-2.5"
+        className="termix-titlebar fixed inset-x-0 top-0 z-[70] flex items-center bg-sidebar/85 backdrop-blur-xl border-b border-border px-2.5"
         style={{ height: TITLE_BAR_HEIGHT }}
       >
         {isMac && (
@@ -106,9 +106,9 @@ export function TitleBar() {
           onClick={() => setAboutOpen(true)}
           title={`About ShaluSSH v${APP_VERSION}`}
           aria-label={`About ShaluSSH v${APP_VERSION}`}
-          className="relative z-10 flex items-center gap-1.5 border border-border/70 bg-background/50 px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-accent-brand/50 hover:text-foreground cursor-pointer"
+          className="relative z-10 flex items-center gap-1.5 rounded-full border border-border bg-background/50 px-2.5 py-0.5 text-[11px] text-muted-foreground backdrop-blur-md transition-all duration-150 hover:border-accent-brand/60 hover:bg-accent-brand/10 hover:text-foreground cursor-pointer"
         >
-          <img src="./icon.svg" alt="" className="size-3.5 shrink-0" />
+          <img src="./icon.svg" alt="" className="size-3.5 shrink-0 rounded-sm" />
           <span className="font-mono text-[10px] font-medium text-accent-brand">
             v{APP_VERSION}
           </span>

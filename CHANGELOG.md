@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.2.0
+
+### Changed
+
+- Redesigned the desktop UI with a smooth, Termius-inspired frosted dark-glass theme, rounded corners, and sans-serif interface typography
+- Simplified first-time onboarding into a 1-click Quick Setup flow with telemetry disabled by default
+- Removed YouTube video embeds/links and replaced remaining upstream Termix docs and repository links with ShaluSSH GitHub links
+
 ## 26.1.0
 
 Initial ShaluSSH release (forked from Termix 26.12.1).

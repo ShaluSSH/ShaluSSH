@@ -1553,8 +1553,8 @@ function createWindow() {
       ? { trafficLightPosition: { x: 14, y: 16 } }
       : {
           titleBarOverlay: {
-            color: "#141820",
-            symbolColor: "#e2e8f0",
+            color: "#0d121d",
+            symbolColor: "#e6edf7",
             height: TITLE_BAR_HEIGHT,
           },
         }),
@@ -1603,13 +1603,7 @@ function createWindow() {
 
       details.requestHeaders["User-Agent"] = customUserAgent;
 
-      // YouTube refuses embeds without a Referer, which file:// never sends.
-      if (
-        details.url.startsWith("https://www.youtube-nocookie.com/embed/") &&
-        !details.requestHeaders.Referer
-      ) {
-        details.requestHeaders.Referer = "https://m4ngo.in/";
-      }
+      // YouTube video previews are disabled in ShaluSSH.
 
       // A linked frame token or host id request carries its own session as
       // the jwt, never a login remembered for that server (linked-server.cjs).
@@ -2225,7 +2219,7 @@ function createMenu() {
     app.setAboutPanelOptions({
       applicationName: "ShaluSSH",
       applicationVersion: app.getVersion(),
-      version: "26.1.0",
+      version: "26.2.0",
       copyright: "Made with Love by Mango",
       credits: "Made with Love by Mango (aka Rudraksh)",
       website: "https://m4ngo.in",

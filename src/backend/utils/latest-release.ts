@@ -66,8 +66,8 @@ export function compareSemver(
 }
 
 const GITHUB_API_BASE = "https://api.github.com";
-export const REPO_OWNER = "Termix-SSH";
-export const REPO_NAME = "Termix";
+export const REPO_OWNER = "ShaluSSH";
+export const REPO_NAME = "ShaluSSH";
 
 export async function fetchGitHubAPI<T>(
   endpoint: string,
@@ -87,7 +87,7 @@ export async function fetchGitHubAPI<T>(
     const response = await fetch(url, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "TermixUpdateChecker/1.0",
+        "User-Agent": "ShaluSSHUpdateChecker/1.0",
         "X-GitHub-Api-Version": "2022-11-28",
       },
       dispatcher: await resolveProxyAgent(url),
